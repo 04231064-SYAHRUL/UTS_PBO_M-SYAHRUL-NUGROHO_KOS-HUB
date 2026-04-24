@@ -6,7 +6,7 @@
 ## 👤 Identitas Mahasiswa
 * **Nama** : M. Syahrul Nugroho
 * **NIM** : 04231064
-* **Prodi**: Informatika
+* **Prodi**: Teknik elektro
 
 ---
 
