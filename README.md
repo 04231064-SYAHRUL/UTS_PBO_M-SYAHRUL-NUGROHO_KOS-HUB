@@ -1,41 +1,57 @@
-# 🏢 KOST-HUB: Sistem Manajemen Kos Mahasiswa
-**UJIAN TENGAH SEMESTER - PEMROGRAMAN BERORIENTASI OBJEK**
+# 🏢 Kost-Hub — Sistem Manajemen Kos Mahasiswa
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![OOP](https://img.shields.io/badge/Paradigma-OOP-blue?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Selesai-success?style=for-the-badge)
+![ITK](https://img.shields.io/badge/Institut-Teknologi%20Kalimantan-orange?style=for-the-badge)
+
+Ujian Tengah Semester — Pemrograman Berorientasi Objek (TE2514027)
+Semester Genap 2025/2026 · Program Studi Informatika
+---
+
+## 👤 Identitas
+| Keterangan | Detail |
+| :--- | :--- |
+| **Nama** | M. Syahrul Nugroho |
+| **NIM** | 04231064 |
+| **Kelas** | B |
+| **Tema** | Kost-Hub (Sistem Manajemen Kos Mahasiswa) |
+| **Dosen** | Himawan Wicaksono, S.ST., M.T. |
 
 ---
 
-## 👤 Identitas Mahasiswa
-* **Nama** : M. Syahrul Nugroho
-* **NIM** : 04231064
-* **Prodi**: Teknik elektro
+## 📋 Deskripsi Proyek
+**Kost-Hub** adalah simulasi sistem manajemen persewaan kos berbasis konsol yang dibangun menggunakan bahasa pemrograman **Kotlin** dengan menerapkan paradigma **Pemrograman Berorientasi Objek (OOP)**. 
+
+Sistem ini mensimulasikan interaksi antara penyewa, kamar, dan pemilik kos—mulai dari verifikasi ketersediaan kamar, pengecekan saldo penyewa, hingga pencatatan pendapatan pemilik kos secara otomatis dan transparan. Proyek ini dirancang untuk membuktikan implementasi **Enkapsulasi**: di mana data krusial seperti saldo penyewa dan pendapatan pemilik tidak dapat dimanipulasi secara ilegal, melainkan harus melalui fungsi validasi yang ketat.
 
 ---
 
-## 📝 Deskripsi Proyek
-**Kost-Hub** adalah aplikasi berbasis konsol yang dirancang untuk mengelola transaksi penyewaan kamar kos. Program ini fokus pada implementasi **Prinsip Enkapsulasi** dalam Pemrograman Berorientasi Objek (OOP).
+## 🏗️ Struktur Kelas
+Sistem ini terdiri dari entitas utama yang saling berinteraksi melalui kontroler transaksi.
 
-### Fitur Utama:
-* **Manajemen Saldo**: Saldo penyewa terlindungi dan hanya bisa dikurangi melalui validasi pembayaran.
-* **Status Kamar Real-time**: Menghindari pemesanan ganda (*double booking*).
-* **Manajemen Pendapatan**: Akumulasi pendapatan pemilik kos yang tercatat secara otomatis setelah transaksi sukses.
+```mermaid
+classDiagram
+    class TransaksiKos {
+        +pesanKamar(p: Penyewa, k: Kamar)
+        +bayarTagihan(p: Penyewa, b: BapakKos, k: Kamar)
+    }
+    class Penyewa {
+        +nama: String
+        -saldo: Int
+        +bayar(jumlah: Int) Boolean
+    }
+    class Kamar {
+        +nomor: String
+        +harga: Int
+        -status: StatusKamar
+        +pesan() Boolean
+    }
+    class BapakKos {
+        +nama: String
+        -pendapatan: Int
+        +tambahPendapatan(jumlah: Int)
+    }
 
----
-
-## ⚙️ Implementasi OOP
-Program ini menonjolkan penggunaan:
-1. **Encapsulation**: Menggunakan `private set` pada atribut krusial seperti saldo dan status kamar.
-2. **Enum Class**: Untuk standarisasi status ketersediaan kamar.
-3. **Control Logic**: Validasi berlapis pada proses transaksi antara Penyewa, Kamar, dan Pemilik.
-
----
-
-## 🚀 Skenario Pengujian
-Program ini mencakup dua skenario utama:
-1. **Skenario Gagal**: Mencoba memesan kamar yang sudah terisi atau melakukan pembayaran dengan saldo tidak mencukupi.
-2. **Skenario Sukses**: Proses pemesanan dan pembayaran berjalan lancar hingga saldo terpotong dan pendapatan pemilik bertambah.
-
----
-
-## 🛠️ Cara Menjalankan
-1. Pastikan Anda memiliki JDK terinstal.
-2. Clone repositori ini.
-3. Jalankan file `DIAGRAM final.KT.txt` (atau ganti ekstensi ke `.kt`) di IDE seperti IntelliJ IDEA.
+    TransaksiKos ..> Penyewa : manages
+    TransaksiKos ..> Kamar : validates
+    TransaksiKos ..> BapakKos : updates
